@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ТехСервис | Ленинградская</title>
     
+    <!-- Шрифт Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -12,20 +13,17 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- Фоновые сферы для эффекта Glassmorphism -->
     <div class="background-effects">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
     </div>
 
-    <!-- Модальное окно авторизации (теперь только для персонала) -->
+    <!-- Модальное окно авторизации (без подсказок) -->
     <div id="login-modal" class="modal hidden">
         <div class="modal-content glass-panel">
-            <h3>Вход для персонала</h3>
-            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">
-                Мастер: master / 123<br>
-                Админ: admin / admin123
-            </p>
+            <h3>Вход в систему</h3>
             <input type="text" id="login-username" placeholder="Логин">
             <input type="password" id="login-password" placeholder="Пароль">
             <div class="modal-buttons">
@@ -35,6 +33,7 @@
         </div>
     </div>
 
+    <!-- Шапка -->
     <header class="glass-panel">
         <div class="header-left">
             <h1>ТЕХ<span class="accent">СЕРВИС</span></h1>
@@ -53,6 +52,7 @@
         </div>
     </header>
 
+    <!-- Навигация -->
     <nav class="top-nav">
         <a href="#main-section">Заявки</a>
         <a href="#about-section">О нас</a>
@@ -60,11 +60,13 @@
     </nav>
 
     <main>
+        <!-- Секция О НАС -->
         <section id="about-section" class="info-section glass-panel">
             <h2>О компании</h2>
-            <p>Мы — локальный сервисный центр в станице Ленинградской. Оказываем быструю помощь в ремонте компьютерной техники, бытовой электроники и оргтехники.</p>
+            <p>Мы — локальный сервисный центр в станице Ленинградской. Оказываем быструю помощь в ремонте компьютерной техники, бытовой электроники и оргтехники. Работаем как в мастерской, так и с выездом мастера на дом.</p>
         </section>
 
+        <!-- Основная рабочая зона -->
         <div id="main-section" class="work-zone">
             <!-- Форма создания заявки (доступна Клиенту и Админу) -->
             <section id="create-section" class="form-section glass-panel">
@@ -122,12 +124,22 @@
             </section>
         </div>
 
+        <!-- Секция ПОРТФОЛИО -->
         <section id="portfolio-section" class="info-section glass-panel">
             <h2>Наши работы</h2>
             <div class="portfolio-grid">
-                <div class="portfolio-item"><h4>Чистка ноутбука</h4><p>Замена термопасты и чистка от пыли.</p></div>
-                <div class="portfolio-item"><h4>Восстановление ПК</h4><p>Установка ОС и настройка сети.</p></div>
-                <div class="portfolio-item"><h4>Ремонт принтера</h4><p>Замена ролика захвата бумаги.</p></div>
+                <div class="portfolio-item">
+                    <h4>Чистка ноутбука</h4>
+                    <p>Замена термопасты и чистка от пыли (Lenovo IdeaPad).</p>
+                </div>
+                <div class="portfolio-item">
+                    <h4>Восстановление ПК</h4>
+                    <p>Установка ОС и настройка сети для офиса.</p>
+                </div>
+                <div class="portfolio-item">
+                    <h4>Ремонт принтера</h4>
+                    <p>Замена ролика захвата бумаги (HP LaserJet).</p>
+                </div>
             </div>
         </section>
     </main>
