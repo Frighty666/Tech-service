@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТехСервис | Ленинградская</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Модальное окно авторизации (теперь только для персонала) -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <h3>Вход для персонала</h3>
+            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 15px;">
+                Мастер: master / 123<br>
+                Админ: admin / admin123
+            </p>
+            <input type="text" id="login-username" placeholder="Логин">
+            <input type="password" id="login-password" placeholder="Пароль">
+            <div class="modal-buttons">
+                <button onclick="loginUser()" class="btn-primary">Войти</button>
+                <button onclick="closeModal()" class="btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="glass-panel">
+        <div class="header-left">
+            <h1>ТЕХ<span class="accent">СЕРВИС</span></h1>
+            <span class="subtitle">Ремонт оборудования | ст. Ленинградская</span>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()">🌗 Тема</button>
+            <div class="user-profile">
+                <div class="profile-info">
+                    <span id="profile-name">Гость</span>
+                    <span id="profile-role" class="badge">Клиент</span>
+                </div>
+                <button id="login-btn" onclick="openModal()" class="btn-outline">Вход для персонала</button>
+                <button id="logout-btn" class="hidden btn-outline" onclick="logout()">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="top-nav">
+        <a href="#main-section">Заявки</a>
+        <a href="#about-section">О нас</a>
+        <a href="#portfolio-section">Портфолио</a>
+    </nav>
+
+    <main>
+        <section id="about-section" class="info-section glass-panel">
+            <h2>О компании</h2>
+            <p>Мы — локальный сервисный центр в станице Ленинградской. Оказываем быструю помощь в ремонте компьютерной техники, бытовой электроники и оргтехники.</p>
+        </section>
+
+        <div id="main-section" class="work-zone">
+            <!-- Форма создания заявки (доступна Клиенту и Админу) -->
+            <section id="create-section" class="form-section glass-panel">
+                <h2>Оставить заявку</h2>
+                <form id="request-form" onsubmit="addRequest(event)">
+                    <div class="input-group">
+                        <label for="contact">Телефон или Email для связи:</label>
+                        <input type="text" id="contact" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="equipment">Оборудование:</label>
+                        <input type="text" id="equipment" placeholder="Марка и модель" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="service-type">Способ ремонта:</label>
+                        <select id="service-type" onchange="toggleAddressField()" required>
+                            <option value="Мастерская">Принесу в мастерскую</option>
+                            <option value="Выезд на дом">Вызвать мастера на дом</option>
+                        </select>
+                    </div>
+                    <div class="input-group hidden" id="address-group">
+                        <label for="address">Адрес выезда:</label>
+                        <input type="text" id="address" placeholder="Улица, дом, квартира">
+                    </div>
+                    <div class="input-group">
+                        <label for="description">Описание проблемы:</label>
+                        <textarea id="description" rows="3" placeholder="Что случилось?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Отправить заявку</button>
+                </form>
+            </section>
+
+            <!-- Таблица заявок -->
+            <section class="list-section glass-panel" style="flex: 2;">
+                <h2>Журнал заявок</h2>
+                <div class="search-panel">
+                    <input type="text" id="search-input" placeholder="Поиск по оборудованию..." oninput="searchRequests()">
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Клиент / Оборудование</th>
+                                <th>Способ</th>
+                                <th>Статус</th>
+                                <th class="admin-col hidden">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requests-body">
+                            <!-- Данные JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <section id="portfolio-section" class="info-section glass-panel">
+            <h2>Наши работы</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item"><h4>Чистка ноутбука</h4><p>Замена термопасты и чистка от пыли.</p></div>
+                <div class="portfolio-item"><h4>Восстановление ПК</h4><p>Установка ОС и настройка сети.</p></div>
+                <div class="portfolio-item"><h4>Ремонт принтера</h4><p>Замена ролика захвата бумаги.</p></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
